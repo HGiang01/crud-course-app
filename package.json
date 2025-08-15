@@ -1,0 +1,32 @@
+{
+    "dependencies": {
+        "bootstrap": "^5.3.7",
+        "express": "^5.1.0",
+        "express-handlebars": "^8.0.3",
+        "mongoose": "^8.17.0",
+        "slug": "^11.0.0"
+    },
+    "name": "courses",
+    "version": "1.0.0",
+    "description": "CRUD project",
+    "main": "app.ts",
+    "type": "module",
+    "scripts": {
+        "dev": "tsx watch src/app.ts",
+        "build": "tsc"
+    },
+    "author": "Nguyen Hoang Giang",
+    "license": "ISC",
+    "devDependencies": {
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.3",
+        "@types/node": "^24.1.0",
+        "@types/slug": "^5.0.9",
+        "cors": "^2.8.5",
+        "dotenv": "^17.2.1",
+        "ts-node": "^10.9.2",
+        "ts-node-dev": "^2.0.0",
+        "tsx": "^4.20.3",
+        "typescript": "^5.8.3"
+    }
+}
