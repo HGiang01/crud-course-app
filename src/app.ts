@@ -34,8 +34,6 @@ app.set("views", "./src/views/pages");
 
 // Routes
 app.use("/", mainRouter);
-import { notFoundPage } from "./controllers/notFoundPage.controller.js";
-app.get('/:slug', notFoundPage)
 
 
 // Initialize server

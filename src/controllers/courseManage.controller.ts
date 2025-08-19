@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { Course } from "../models/course.js";
-import { createSlug, mess, response, isLikelyImageUrl, validator } from '../utils/index.js';
+import { createSlug, mess, response, isLikelyImageUrl, validator } from "../utils/index.js";
 
 const getCreateCourse = (req: Request, res: Response): void => {
     res.render("createCourse");
@@ -14,20 +14,25 @@ const postCreateCourse = async (req: Request, res: Response) => {
         description = description.trim();
 
 
-        // Checking fields
+        // Checking null fields
         if (!image || !title || !description) {
             return response.failed(res, 400, mess.COMMON.MISSING_FIELD);
         };
 
+        // Field validating
+        const imageVal: string = validator.string(image);
+        const titleVal: string = validator.string(title, "str");
+        const descriptionVal: string = validator.string(description, "numAndStr");
 
-        if (!validator.string(image)) { 
-            return response.failed(res, 400, "Image field is invalid");
+
+        if (imageVal) { 
+            return response.failed(res, 400, 'Image field: ' + imageVal);
         };
-        if (!validator.string(title, "str")) { 
-            return response.failed(res, 400, "Title field is invalid");
+        if (titleVal) { 
+            return response.failed(res, 400, 'Title field: ' + titleVal);
         };
-        if (!validator.string(description, "str")) { 
-            return response.failed(res, 400, "Description field is invalid");
+        if (descriptionVal) { 
+            return response.failed(res, 400, 'Description field: ' + descriptionVal);
         };
 
 
